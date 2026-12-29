@@ -2,6 +2,11 @@
 'use strict';
 const TEXTS=`第二次世界大戦の戦場|Battlefields of World War II|제2차 세계대전의 전장
 一時停止|Pause|일시 정지
+歴史の一戦を、少ない部隊で指揮する|Lead a few units through a battle of history|적은 부대로 역사 속 전투를 지휘한다
+一つの国を選び、1931年から1950年までの世界で戦う|Choose a country and fight in the world of 1931 to 1950|한 나라를 골라 1931년부터 1950년까지의 세계에서 싸운다
+保存した進行を開く|Open a saved game|저장된 진행을 연다
+動ける部隊 #|# units can still act|움직일 수 있는 부대 #
+全部隊が行動済み|All units have acted|모든 부대가 행동함
 戦況図|Map|전황도
 次の部隊|Next|다음 부대
 戻す|Undo|되돌리기
