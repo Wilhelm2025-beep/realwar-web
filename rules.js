@@ -18,7 +18,7 @@ function spec(c,t){return(RW.base.own[c]&&RW.base.own[c][t])||RW.base.units[t]||
 function group(t){return t===5||t===9||t===10||t===14?5:t<=4?1:t<=8?2:t<=13?3:t<=19?4:0;}
 async function loadScript(s){return new Promise((y,n)=>{const e=document.createElement('script');e.src=s;e.onload=y;e.onerror=n;document.head.append(e);});}
 async function newGame(id,country){
-  if(!RW.start[id])await loadScript(`data/s${id}.js?v=1229b`);
+  if(!RW.start[id])await loadScript(`data/s${id}.js?v=1229d`);
   const s=RW.start[id],pr=await unpack(s.prov),rb=s.rail?await unpack(s.rail):null;
   if(s.w)setMap(s.w,s.h,await unpack(s.terrain),await unpack(s.pic),false);else setMap(640,200,world[0],world[1],true);
   G={id,sc:s.sc||null,name:s.name,round:1,date:s.date.slice(),me:0,C:s.countries.map((c,i)=>({i,id:c[0],of:s.of[i],name:c[1],camp:c[2],col:[c[3]&255,c[3]>>8&255,c[3]>>16&255],money:c[4],steel:c[5],atomic:c[6],mod:c[7],rate:c[8]>0?Math.min(c[8],3):1,dead:false,loss:0})),

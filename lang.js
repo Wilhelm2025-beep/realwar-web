@@ -3,7 +3,7 @@
 const TEXTS=`第二次世界大戦の戦場|Battlefields of World War II|제2차 세계대전의 전장
 一時停止|Pause|일시 정지
 歴史の一戦を、少ない部隊で指揮する|Lead a few units through a battle of history|적은 부대로 역사 속 전투를 지휘한다
-一つの国を選び、1931年から1950年までの世界で戦う|Choose a country and fight in the world of 1931 to 1950|한 나라를 골라 1931년부터 1950년까지의 세계에서 싸운다
+一つの国を選び、1937年からの世界を戦い抜く|Choose a country and fight on in the world from 1937|한 나라를 골라 1937년부터의 세계를 헤쳐 나간다
 保存した進行を開く|Open a saved game|저장된 진행을 연다
 動ける部隊 #|# units can still act|움직일 수 있는 부대 #
 全部隊が行動済み|All units have acted|모든 부대가 행동함
@@ -294,7 +294,7 @@ AIターン完了（#秒）|AI turn complete (# s)|AI 턴 완료(#초)
 保存して題名に戻る|Save and leave|저장하고 제목으로`;
 let UIW=null,RULES=[];
 const quote=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-async function speak(l){opt.lang=l;ls('realwar_opt',JSON.stringify(opt));document.documentElement.lang=['ja','en','ko'][l];UIW=null;RULES=[];if(!l)return;const k=['','en','ko'][l];if(!RW.words[k])await loadScript(`data/${k}.js`).catch(()=>{RW.words[k]={};});
+async function speak(l){opt.lang=l;ls('realwar_opt',JSON.stringify(opt));document.documentElement.lang=['ja','en','ko'][l];UIW=null;RULES=[];if(!l)return;const k=['','en','ko'][l];if(!RW.words[k])await loadScript(`data/${k}.js?v=1229d`).catch(()=>{RW.words[k]={};});
   UIW=new Map();for(const q of TEXTS.split('\n')){const a=q.split('|');if(a[0].includes('@'))RULES.push([new RegExp('^'+quote(a[0]).replace(/@/g,'(.+?)').replace(/#/g,'([\\d,.]+)')+'$'),a[0].replace(/[^@#]/g,''),a[l]]);else UIW.set(a[0],a[l]);}}
 // one piece of text; what is not known stays as it is
 function tr(s){if(!opt.lang||!s||!/[ぁ-んァ-ヶ一-龥]/.test(s))return s;const m=/^(\s*)([^]*?)(\s*)$/.exec(s),q=m[2];const r=one(q);return r===null?s:m[1]+r+m[3];}
