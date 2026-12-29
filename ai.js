@@ -1,6 +1,6 @@
 // The computer players.  Works in short slices so the page never freezes; a whole turn has a hard time budget.
 'use strict';
-const AI={budget:12000};
+const AI={budget:12000,hit:-1,watch:null};
 // distance to the nearest enemy town or enemy unit for one camp: a flood over the map, shared by all countries of the camp
 function front(camp,me){
   const D=new Int16Array(N).fill(32000),q=new Int32Array(N);let h=0,e=0;
@@ -17,6 +17,7 @@ function build(c){
   for(const[t]of ts){if(n>=(war(c)?4:2)||C.money<100)break;const o=choices(t);if(!o.length)continue;let best=0,bs=-1;
     for(const k of o){const s=spec(C.id,k);if(canBuy(t,k,L,T))continue;const g=group(k),fill=T[g]/Math.max(1,L[g]);if(g===4&&fill>.5||fill>.8)continue;const v=(1-fill)*(g===2?1.35:g===3?1.1:g===5?.8:1)+(s[1]+s[2])/3000+Math.random()*.15;if(v>bs){bs=v;best=k;}}
     if(best){buy(t,best);T[group(best)]++;n++;}}
+  if(!G.sc&&C.money>700&&C.steel>260){const t=ts.filter(q=>q[0].k<20&&(!AI.D||AI.D[q[0].p]>6)&&q[0].built!==G.round).sort((a,b)=>b[0].k-a[0].k||a[0].fac-b[0].fac)[G.round%3];if(t)for(const k of['fac','air','lab','aa'])if(!canWork(t[0],k)){work(t[0],k);break;}}
 }
 // value of an attack: damage done, a kill, freeing a town; minus what comes back
 function worth(u,d,from){
@@ -47,7 +48,7 @@ function act(u,D){
   if(best!==u.p)move(u,best,R);
   if(shot&&G.at[shot.p]===shot&&hostile(u.c,shot.c)){const k=strike(u,shot);if(k&&u.t>=6&&u.t<=10&&u.mp>0&&!isSea(shot.p)){const R2=reachOf(u);let q=-1,v=D[u.p];for(const p of R2.keys())if(p!==u.p&&!isSea(p)){const w=G.townAt.get(p),x=D[p]-(w&&hostile(u.c,w.c)?20:0);if(x<v){v=x;q=p;}}if(q>=0)move(u,q,R2);}}   // armour goes through the gap
 }
-function raids(c){const C=G.C[c];let n=0;for(const t of G.towns){if(t.c!==c||!t.air||n>=2||C.steel<360)continue;if(AI.D[t.p]>24)continue;const k=C.steel>900&&t.air>=3?'s':t.air>=2?'b':'f';if(canFly(t,k))continue;
+function raids(c){const C=G.C[c];let n=0;for(const t of G.towns){if(t.c!==c||!t.air||n>=2||C.steel<360)continue;if(AI.D[t.p]>24)continue;const k=t.mis&&C.steel>700&&C.atomic>150?'m':C.steel>900&&t.air>=3?'s':t.air>=2?'b':'f';if(canFly(t,k))continue;
     let b=-1,s=0;for(const i of airTargets(t,k)){const u=G.at[i],near_=AI.D[i]===0?1:0,v=(u.t>=6&&u.t<=14?1.4:1)*(u.t>=35?.4:1)*Math.min(u.hp,500)/500+(u.hp<450?.8:0)+(G.townAt.has(i)?.3:0)+near_*.1-dist(t.p,i)*.02;if(v>s){s=v;b=i;}}
     if(b>=0){fly(t,k,b);n++;}}}
 const rank=u=>u.t>=35?0:u.t>=11&&u.t<=14?1:u.t>=15?2:u.t>=6&&u.t<=10?3:4;                             // guns first, then armour, then infantry
@@ -57,7 +58,7 @@ async function aiTurn(show){
   for(let c=0;c<G.C.length;c++){if(c===G.me||G.C[c].dead||G.C[c].camp>3)continue;
     freshen(c);const key=G.C[c].camp+'/'+(G.C[c].of===151||G.C[c].of===155?G.C[c].of:0);if(!F.has(key))F.set(key,front(G.C[c].camp,c));const D=AI.D=F.get(key);
     const war=G.C.some((x,i)=>!x.dead&&hostile(c,i));if(war&&!(G.sc&&G.round%2)){raids(c);build(c);}
-    if(war)for(const u of (list[c]||[]).sort((a,b)=>rank(a)-rank(b)||D[a.p]-D[b.p])){if(G.at[u.p]!==u)continue;if(performance.now()-t0>AI.budget){skipped++;continue;}act(u,D);
+    if(war)for(const u of (list[c]||[]).sort((a,b)=>rank(a)-rank(b)||D[a.p]-D[b.p])){if(G.at[u.p]!==u)continue;if(performance.now()-t0>AI.budget){skipped++;continue;}const p0=u.p;AI.hit=-1;act(u,D);if(AI.watch&&(u.p!==p0||AI.hit>=0))await AI.watch(u,p0,AI.hit,performance.now()-t0);
       if(performance.now()-last>40){show&&show(c,performance.now()-t0);await new Promise(r=>setTimeout(r));last=performance.now();}}
     endOfTurn(c);}
   AI.D=null;AI.ms=performance.now()-t0;AI.skipped=skipped;return AI.ms;

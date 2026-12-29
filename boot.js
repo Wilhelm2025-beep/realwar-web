@@ -1,1 +1,1 @@
-window.RW={start:{}};
+window.RW={start:{},words:{}};
