@@ -176,7 +176,7 @@ async function aiTurn(show){
 for(const y of[172,171,340,341,342,343,344,345,346,347,348,349])T.push([151,y,193707,193810,.4],[151,y,193811,194111,.14],[151,y,194112,194403,.16],[151,y,194404,194412,.6],[151,y,194501,194509,.2]);
 for(const t of T){const i=TIDE.findIndex(q=>q[0]===t[0]&&q[1]===t[1]&&q[2]===t[2]);if(i>=0)TIDE[i]=t;else TIDE.push(t);}}
 // the dates of history lean on the computer's own wars; where the person fights they weigh little, for either side
-{const t0=tide;tide=(a,d)=>{const f=t0(a,d);return a.c===G.me||d.c===G.me?Math.max(.85,Math.min(1.2,f)):f;};}
+{const t0=tide;tide=(a,d)=>{const f=t0(a,d);if(G.sc)return d.c===G.me?f*.86:f;return a.c===G.me||d.c===G.me?Math.max(.85,Math.min(1.2,f)):f;};}
 
 window.build=build;window.act=act;window.aiTurn=aiTurn;
 })();
