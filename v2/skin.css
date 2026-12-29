@@ -46,3 +46,4 @@ button{color:var(--ink)}button:focus-visible{outline:2px solid var(--brass)}
 #atlas .bar,#atlas .sum{background:rgba(15,18,17,.94)}#atlas .bar button{background:var(--lift);border:1px solid var(--line);border-radius:4px;font-weight:500}#atlas .bar button.on{background:rgba(210,171,92,.24);border-color:var(--brass)}#atlas .bar .x{background:none;border:0}#atlas .sum b{color:var(--ink)}
 .sp #tools{bottom:calc(60px + var(--b))}.sp #tools .sq{width:54px;height:46px}
 @media(orientation:portrait){.sp #tools{bottom:var(--b);left:calc(62px + var(--l))}.sp #tools .sq{height:54px;margin:5px 0 5px 4px}#unit{border-width:1px 0;border-radius:0}.sp #res{border-radius:0 0 8px 0}.sp #when,.sp #caps{border-radius:0 6px 6px 0}}
+#hint{pointer-events:none}
